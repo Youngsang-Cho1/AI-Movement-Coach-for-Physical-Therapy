@@ -13,6 +13,12 @@ scripts/download_model.sh
 pytest
 ```
 If `import coach` fails on macOS (hidden `.pth`): `chflags nohidden .venv/lib/python3*/site-packages/*.pth`.
+If macOS keeps re-hiding it, run without the entry point: `PYTHONPATH=src python -m coach.run ...`.
+
+macOS camera notes: the terminal app needs Camera permission (System Settings → Privacy &
+Security → Camera), otherwise the run ends with `frames: 0`. With an iPhone nearby,
+Continuity Camera adds a second device and OpenCV's index order may differ from the
+system's; try `--source 0` and `--source 1`.
 
 ## Run
 ```bash
@@ -37,5 +43,5 @@ Asks for consent confirmation first; clips stay local (git-ignored).
 - `docs/evaluation_protocol.md`, `docs/consent_template.md`
 
 ## Status
-Logic is unit-tested on synthetic skeletons. **Not yet validated on real volunteer video** —
-results and limitations go in `docs/evaluation_report.md` after data collection.
+Logic is unit-tested on synthetic skeletons and demoed live (side view). **Not yet validated
+on labeled volunteer video.** Informal results and known issues: `docs/evaluation_report.md`.
